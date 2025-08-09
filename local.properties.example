@@ -1,0 +1,11 @@
+# Example local.properties file
+# Copy this file to local.properties and add your actual API keys
+# This file should NEVER be committed to version control
+
+# Google Maps API Key
+# Get your API key from: https://console.cloud.google.com/
+GOOGLE_MAPS_API_KEY=your_actual_api_key_here
+
+# Other API keys you might need later
+# FIREBASE_API_KEY=your_firebase_key_here
+# WEATHER_API_KEY=your_weather_key_here
