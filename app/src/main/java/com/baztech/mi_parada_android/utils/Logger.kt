@@ -28,6 +28,7 @@ object Logger {
     const val CATEGORY_USER_ACTION = "USER_ACTION"
     const val CATEGORY_ERROR = "ERROR"
     const val CATEGORY_PERFORMANCE = "PERFORMANCE"
+    const val CATEGORY_SYSTEM = "SYSTEM"
     
     /**
      * Initialize logging system

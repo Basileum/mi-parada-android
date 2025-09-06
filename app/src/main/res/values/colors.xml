@@ -1,10 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Basic colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- ===== PRIMARY BLUE COLOR SYSTEM ===== -->
+    <!-- Main brand color - used for primary actions, selected states, and key UI elements -->
+    <color name="miparada_blue">#FF4A90E2</color>
+    
+    <!-- Soft Blue Color Palette -->
+    <!-- Primary blue - main brand color -->
+    <color name="blue_primary">#FF4A90E2</color>
+    <color name="blue_primary_variant">#FF2E5B8A</color>
+    
+    <!-- Light blue variants -->
+    <color name="blue_light">#FF87CEEB</color>
+    <color name="blue_200">#FFB3D9F2</color>
+    <color name="blue_100">#FFE6F3FF</color>
+    
+    <!-- Dark blue variants -->
+    <color name="blue_700">#FF1E3A5F</color>
+    <color name="blue_800">#FF0F2A4A</color>
+    <color name="blue_900">#FF0A1F3A</color>
+    
+    <!-- Accent colors -->
+    <color name="blue_accent">#FF5BA3F5</color>
+    <color name="blue_accent_light">#FF7BB8F7</color>
+    
+    <!-- ===== CATEGORY COLORS ===== -->
+    <!-- Consistent color system for favorite categories -->
+    <color name="category_work">#FF4A90E2</color>      <!-- Work category uses primary blue -->
+    <color name="category_home">#FF4CAF50</color>      <!-- Green for home -->
+    <color name="category_school">#FFFF9800</color>    <!-- Orange for school -->
+    <color name="category_custom">#FF9C27B0</color>    <!-- Purple for custom -->
+    
+    <!-- ===== NAVIGATION COLORS ===== -->
+    <!-- Specific colors for navigation elements -->
+    <color name="navigation_selected">#FF4A90E2</color>     <!-- Selected tab color -->
+    <color name="navigation_unselected">#FF757575</color>   <!-- Unselected tab color -->
+    <color name="navigation_selected_background">#FFE3F2FD</color> <!-- Clear blue background for selected tab -->
+    
+    <!-- Dark mode navigation colors -->
+    <color name="navigation_selected_dark">#FF7BB8F7</color> <!-- Lighter blue for dark mode -->
+    <color name="navigation_unselected_dark">#FFB0B0B0</color> <!-- Light gray for dark mode -->
+    <color name="navigation_selected_background_dark">#FF2A3A4A</color> <!-- Dark blue background for selected tab in dark mode -->
+    <color name="navigation_bar_background_dark">#FF1E1E1E</color> <!-- Dark background for navigation bar -->
+    
+    <!-- ===== CARD COLORS ===== -->
+    <!-- Background colors for cards and containers -->
+    <color name="card_background_light">#FFF5F5F5</color>   <!-- Light gray background for cards -->
+    <color name="card_background_blue">#FFE3F2FD</color>    <!-- Same as navigation background -->
+    <color name="card_background_dark">#FF1C1C1E</color>    <!-- Dark background for cards in dark mode -->
+    <color name="card_background_dark_elevated">#FF2C2C2E</color> <!-- Slightly lighter dark background for better contrast -->
+    
+    <!-- Legacy purple colors (kept for compatibility) -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
+    
+    <!-- Teal colors (kept for compatibility) -->
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
 </resources>

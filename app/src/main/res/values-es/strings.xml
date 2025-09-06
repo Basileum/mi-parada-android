@@ -1,0 +1,94 @@
+<resources>
+    <!-- App Information -->
+    <string name="app_name">MiParada</string>
+    <string name="maplibre_style_url">https://demotiles.maplibre.org/style.json</string>
+    
+    <!-- Navigation -->
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_bus_lines">Líneas de Autobús</string>
+    <string name="nav_favorites">Favoritos</string>
+    
+    <!-- Screen Titles -->
+    <string name="screen_bus_lines">Líneas de Autobús</string>
+    <string name="screen_favorites">Favoritos</string>
+    
+    <!-- Bus Lines Screen -->
+    <string name="bus_lines_description">Aquí se mostrará la lista de líneas de autobús</string>
+    <string name="bus_lines_subtitle">Puedes explorar y buscar rutas de autobús</string>
+    
+    <!-- Favorites Screen -->
+    <string name="favorites_description">Aquí se mostrarán tus rutas favoritas</string>
+    <string name="favorites_subtitle">Guarda tus rutas de autobús más usadas para acceso rápido</string>
+    <string name="no_favorites_yet">Aún no hay favoritos</string>
+    <string name="selected_lines">Líneas Seleccionadas</string>
+    
+    <!-- Favorite Categories -->
+    <string name="select_favorite_category">Seleccionar Categoría</string>
+    <string name="category_work">Trabajo</string>
+    <string name="category_home">Casa</string>
+    <string name="category_school">Escuela</string>
+    <string name="category_custom">Personalizado</string>
+    
+    <!-- Line Selection -->
+    <string name="select_bus_lines">Seleccionar Líneas de Autobús</string>
+    <string name="select_lines_description">Selecciona las líneas de autobús que quieres guardar como favoritas:</string>
+    
+    <!-- Bus Stop Information -->
+    <string name="bus_stop_title">🚌 Parada de Autobús</string>
+    <string name="bus_stop_id">ID: %1$s</string>
+    <string name="bus_stop_distance">📍 A %1$dm de distancia</string>
+    <string name="bus_stop_lines">🚌 Líneas: %1$s</string>
+    <string name="bus_stop_address">📍 %1$s</string>
+    
+    <!-- Map and Location -->
+    <string name="my_location">Mi Ubicación</string>
+    <string name="close">Cerrar</string>
+    
+    <!-- Location and Permissions -->
+    <string name="location_permission_denied">Permisos de ubicación denegados, servicios de ubicación deshabilitados</string>
+    <string name="checking_location_permissions">Verificando permisos de ubicación</string>
+    <string name="location_permission_granted">Permiso de ubicación ya concedido, habilitando servicios de ubicación</string>
+    <string name="requesting_location_permissions">Solicitando permisos de ubicación</string>
+    
+    <!-- OSM Attribution -->
+    <string name="osm_attribution">© Colaboradores de OpenStreetMap</string>
+    
+    <!-- Action Buttons -->
+    <string name="center_map">Centrar Mapa</string>
+    <string name="favorite">Favorito</string>
+    <string name="remove_favorite">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm">Confirmar</string>
+    
+    <!-- Bus Stop List -->
+    <string name="bus_stop_default_name">Parada de Autobús</string>
+    <string name="bus_stop_unknown_id">Desconocido</string>
+    <string name="bus_stop_distance_away">A %1$dm de distancia</string>
+    <string name="bus_stop_lines_label">Líneas: %1$s</string>
+    
+    <!-- Real-time Arrivals -->
+    <string name="real_time_arrivals">Llegadas en Tiempo Real</string>
+    <string name="websocket_disconnected">Conexión perdida</string>
+    <string name="no_arrivals_available">No hay llegadas disponibles</string>
+    <string name="bus_line">Línea %1$s</string>
+    <string name="arriving_now">Llegando ahora</string>
+    <string name="arrival_minutes">%1$d min</string>
+    <string name="arrival_hours">%1$d h</string>
+    <string name="arrival_time_seconds">%1$d segundos</string>
+    <string name="last_update">%1$s atrás</string>
+    <string name="just_updated">Recién actualizado</string>
+    <string name="offline">Sin conexión</string>
+    <string name="find_nearest_bus_stop">Buscar paradas en esta zona</string>
+    <string name="loading">Cargando</string>
+    
+    <!-- Madrid Location Warning -->
+    <string name="madrid_warning_title">🚌 Solo Servicio de Autobuses de Madrid</string>
+    <string name="madrid_warning_message">Esta aplicación solo está disponible para las líneas de autobús de Madrid. Actualmente estás fuera del área de Madrid.</string>
+    <string name="view_madrid_map">Ver Mapa de Madrid</string>
+    <string name="dismiss_warning">Descartar</string>
+    
+    <!-- Map Drag Warning -->
+    <string name="map_drag_warning_title">📍 Fuera del Área de Madrid</string>
+    <string name="map_drag_warning_message">Esta área está fuera de Madrid. La aplicación solo está disponible para las líneas de autobús de Madrid.</string>
+    <string name="go_back_to_madrid">Volver a Madrid</string>
+</resources>

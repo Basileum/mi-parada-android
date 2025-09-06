@@ -1,4 +1,94 @@
 <resources>
-    <string name="app_name">My First Android App</string>
+    <!-- App Information -->
+    <string name="app_name">MiParada</string>
     <string name="maplibre_style_url">https://demotiles.maplibre.org/style.json</string>
+    
+    <!-- Navigation -->
+    <string name="nav_explore">Explore</string>
+    <string name="nav_bus_lines">Bus Lines</string>
+    <string name="nav_favorites">Favorites</string>
+    
+    <!-- Screen Titles -->
+    <string name="screen_bus_lines">Bus Lines</string>
+    <string name="screen_favorites">Favorites</string>
+    
+    <!-- Bus Lines Screen -->
+    <string name="bus_lines_description">List of bus lines will be displayed here</string>
+    <string name="bus_lines_subtitle">You can browse and search for bus routes</string>
+    
+    <!-- Favorites Screen -->
+    <string name="favorites_description">Your favorite routes will be displayed here</string>
+    <string name="favorites_subtitle">Save your most used bus routes for quick access</string>
+    <string name="no_favorites_yet">No favorites yet</string>
+    <string name="selected_lines">Selected Lines</string>
+    
+    <!-- Favorite Categories -->
+    <string name="select_favorite_category">Select Category</string>
+    <string name="category_work">Work</string>
+    <string name="category_home">Home</string>
+    <string name="category_school">School</string>
+    <string name="category_custom">Custom</string>
+    
+    <!-- Line Selection -->
+    <string name="select_bus_lines">Select Bus Lines</string>
+    <string name="select_lines_description">Select the bus lines you want to save as favorites:</string>
+    
+    <!-- Bus Stop Information -->
+    <string name="bus_stop_title">🚌 Bus Stop</string>
+    <string name="bus_stop_id">ID: %1$s</string>
+    <string name="bus_stop_distance">📍 %1$dm away</string>
+    <string name="bus_stop_lines">🚌 Lines: %1$s</string>
+    <string name="bus_stop_address">📍 %1$s</string>
+    
+    <!-- Map and Location -->
+    <string name="my_location">My Location</string>
+    <string name="close">Close</string>
+    
+    <!-- Location and Permissions -->
+    <string name="location_permission_denied">Location permissions denied, location services disabled</string>
+    <string name="checking_location_permissions">Checking location permissions</string>
+    <string name="location_permission_granted">Location permission already granted, enabling location services</string>
+    <string name="requesting_location_permissions">Requesting location permissions</string>
+    
+    <!-- OSM Attribution -->
+    <string name="osm_attribution">© OpenStreetMap contributors</string>
+    
+    <!-- Action Buttons -->
+    <string name="center_map">Center Map</string>
+    <string name="favorite">Favorite</string>
+    <string name="remove_favorite">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    
+    <!-- Bus Stop List -->
+    <string name="bus_stop_default_name">Bus Stop</string>
+    <string name="bus_stop_unknown_id">Unknown</string>
+    <string name="bus_stop_distance_away">%1$dm away</string>
+    <string name="bus_stop_lines_label">Lines: %1$s</string>
+    
+    <!-- Real-time Arrivals -->
+    <string name="real_time_arrivals">Real-time Arrivals</string>
+    <string name="websocket_disconnected">Connection lost</string>
+    <string name="no_arrivals_available">No arrivals available</string>
+    <string name="bus_line">Line %1$s</string>
+    <string name="arriving_now">Arriving now</string>
+    <string name="arrival_minutes">%1$d min</string>
+    <string name="arrival_hours">%1$d h</string>
+    <string name="arrival_time_seconds">%1$d seconds</string>
+    <string name="last_update">%1$s ago</string>
+    <string name="just_updated">Just updated</string>
+    <string name="offline">Offline</string>
+    <string name="find_nearest_bus_stop">Find Nearest Bus Stop</string>
+    <string name="loading">Loading</string>
+    
+    <!-- Madrid Location Warning -->
+    <string name="madrid_warning_title">🚌 Madrid Bus Service Only</string>
+    <string name="madrid_warning_message">This application is only available for bus lines of Madrid. You are currently outside the Madrid area.</string>
+    <string name="view_madrid_map">View Madrid Map</string>
+    <string name="dismiss_warning">Dismiss</string>
+    
+    <!-- Map Drag Warning -->
+    <string name="map_drag_warning_title">📍 Outside Madrid Area</string>
+    <string name="map_drag_warning_message">This area is outside Madrid. The application is only available for Madrid bus lines.</string>
+    <string name="go_back_to_madrid">Go Back to Madrid</string>
 </resources>

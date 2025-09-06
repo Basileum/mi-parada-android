@@ -3,6 +3,41 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Version management - File-based auto-increment
+def getVersionFromFile() {
+    def propsFile = rootProject.file("gradle.properties")
+    def props = new Properties()
+    props.load(propsFile.newDataInputStream())
+    return props['version'] ?: "1.0.0"
+}
+
+def bumpVersion() {
+    def propsFile = rootProject.file("gradle.properties")
+    def props = new Properties()
+    props.load(propsFile.newDataInputStream())
+
+    def currentVersion = props['version'] ?: "1.0.0"
+    def (major, minor, patch) = currentVersion.tokenize('.').collect { it as int }
+    patch++ // increment patch on every release build
+
+    def newVersion = "${major}.${minor}.${patch}"
+    props['version'] = newVersion
+    props.store(propsFile.newWriter(), null)
+
+    println "🔖 Version bumped: ${currentVersion} → ${newVersion}"
+    return newVersion
+}
+
+// Set initial version
+version = getVersionFromFile()
+
+// Automatically bump only for release builds
+gradle.taskGraph.whenReady { graph ->
+    if (graph.hasTask(':assembleRelease') || graph.hasTask(':bundleRelease')) {
+        version = bumpVersion()
+    }
+}
+
 // Load API keys from local.properties
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
@@ -10,6 +45,13 @@ if (localPropertiesFile.exists()) {
     localPropertiesFile.withReader('UTF-8') { reader ->
         localProperties.load(reader)
     }
+}
+
+// Load keystore properties
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
 android {
@@ -20,21 +62,32 @@ android {
         applicationId "com.baztech.mi_parada_android"
         minSdk 25
         targetSdk 35
-        versionCode 1
-        versionName "1.0"
+        versionCode project.version.replaceAll('\\.', '').toInteger()
+        versionName project.version
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         
-        // Add API keys from local.properties
-        buildConfigField "String", "GOOGLE_MAPS_API_KEY", "\"${localProperties.getProperty('GOOGLE_MAPS_API_KEY', '')}\""
+        // Add MiParada API configuration from local.properties
+        buildConfigField "String", "MI_PARADA_API_BASE_URL", "\"${localProperties.getProperty('MI_PARADA_API_BASE_URL', 'https://baztech.eu/mi-parada/')}\""
         
-        // Generate string resources from local.properties
-        resValue "string", "google_maps_key", localProperties.getProperty('GOOGLE_MAPS_API_KEY', 'YOUR_API_KEY_HERE')
+        // Version info available via versionName
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile file(rootProject.file(keystoreProperties['storeFile']))
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            signingConfig signingConfigs.release
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -54,8 +107,27 @@ android {
     }
 }
 
+// Force dependency versions to be compatible with compileSdk 35
+configurations.all {
+    resolutionStrategy {
+        force 'androidx.core:core:1.13.1'
+        force 'androidx.core:core-ktx:1.13.1'
+        // Allow versions compatible with API 35
+        eachDependency { details ->
+            if (details.requested.group == 'androidx.core') {
+                if (details.requested.name == 'core' || details.requested.name == 'core-ktx') {
+                    details.useVersion '1.13.1'
+                    details.because 'Force version compatible with compileSdk 35'
+                }
+            }
+        }
+    }
+}
+
 dependencies {
+    // Force specific AndroidX versions compatible with compileSdk 35
     implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.1'
     implementation 'androidx.activity:activity-compose:1.7.2'
     implementation platform('androidx.compose:compose-bom:2023.10.01')
@@ -67,23 +139,28 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.7.0'
     implementation 'org.ramani-maps:ramani-maplibre:0.9.2'
     
-    // Google Maps
-    implementation 'com.google.android.gms:play-services-maps:18.1.0'
+    // Location services (still needed for location permissions)
     implementation 'com.google.android.gms:play-services-location:21.0.1'
-    implementation 'com.google.maps.android:maps-compose:2.11.4'
     
     // Location permissions
     implementation 'androidx.activity:activity-ktx:1.7.2'
     
-    // MapLibre Maps - try different version
-    //implementation 'org.maplibre.gl:android-sdk:10.2.0'
-    implementation 'org.maplibre.gl:android-sdk:11.13.0'
+    // Network libraries for API communication
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    
+
     
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
     androidTestImplementation platform('androidx.compose:compose-bom:2023.10.01')
     androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+    androidTestImplementation 'androidx.compose.ui:ui-test-manifest'
     debugImplementation 'androidx.compose.ui:ui-tooling'
     debugImplementation 'androidx.compose.ui:ui-test-manifest'
 }
